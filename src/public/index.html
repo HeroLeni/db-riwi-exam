@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MegaStore Global — Dashboard</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__brand">
+      <span>MegaStore Global</span>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="#" class="nav-link active" data-section="products">Products</a></li>
+      <li><a href="#" class="nav-link" data-section="suppliers">Suppliers</a></li>
+      <li><a href="#" class="nav-link" data-section="orders">Orders</a></li>
+      <li><a href="#" class="nav-link" data-section="analytics">Analytics</a></li>
+      <li><a href="#" class="nav-link" data-section="migration">Migration</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="section-products" class="section active">
+      <div class="section__header">
+        <h2>Products</h2>
+        <button class="btn btn--primary" id="btn-new-product">+ New Product</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="filter-category" placeholder="Filter by category..." class="input" />
+        <button class="btn btn--secondary" id="btn-filter-products">Search</button>
+        <button class="btn btn--ghost" id="btn-clear-filter">Clear</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="table" id="table-products">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>SKU</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Category</th>
+              <th>Supplier</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-products">
+            <tr><td colspan="8" class="loading">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination-products"></div>
+    </section>
+
+    <section id="section-suppliers" class="section">
+      <div class="section__header">
+        <h2>Suppliers</h2>
+        <button class="btn btn--primary" id="btn-new-supplier">+ New Supplier</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="table" id="table-suppliers">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-suppliers">
+            <tr><td colspan="5" class="loading">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination-suppliers"></div>
+    </section>
+
+    <section id="section-orders" class="section">
+      <div class="section__header">
+        <h2>Orders</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Transaction Ref</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-orders">
+            <tr><td colspan="6" class="loading">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination-orders"></div>
+    </section>
+
+    <section id="section-analytics" class="section">
+      <div class="section__header">
+        <h2>Analytics</h2>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <h3>Top Suppliers by Items Sold</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Supplier</th>
+                  <th>Items Sold</th>
+                  <th>Revenue</th>
+                  <th>Inventory Value</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-analytics-suppliers">
+                <tr><td colspan="4" class="loading">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Top Products by Revenue</h3>
+          <div class="filters">
+            <input type="text" id="filter-top-category" placeholder="Category (optional)..." class="input" />
+            <button class="btn btn--secondary" id="btn-load-top-products">Load</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Units Sold</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-top-products">
+                <tr><td colspan="5" class="loading">Click Load to fetch data</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card card--full">
+          <h3>Customer Purchase History</h3>
+          <div class="filters">
+            <input type="number" id="input-customer-id" placeholder="Customer ID..." class="input input--sm" min="1" />
+            <button class="btn btn--secondary" id="btn-load-customer">Search</button>
+          </div>
+          <div id="customer-history-result"></div>
+        </div>
+      </div>
+    </section>
+>
+    <section id="section-migration" class="section">
+      <div class="section__header">
+        <h2>Data Migration</h2>
+      </div>
+
+      <div class="card card--center">
+        <p class="text-muted">Upload the raw CSV file to migrate all data into the database.</p>
+        <div class="upload-area" id="upload-area">
+          <span>Drag & drop CSV here or click to select</span>
+          <input type="file" id="input-csv" accept=".csv" class="file-input" />
+        </div>
+        <p id="file-name-label" class="text-muted"></p>
+        <button class="btn btn--primary btn--lg" id="btn-migrate">Run Migration</button>
+        <div id="migration-result" class="migration-result hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal__overlay" id="modal-overlay"></div>
+    <div class="modal__box">
+      <div class="modal__header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="modal__close" id="modal-close">✕</button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="modal-cancel">Cancel</button>
+        <button class="btn btn--primary" id="modal-confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

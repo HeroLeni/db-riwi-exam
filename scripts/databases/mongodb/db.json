@@ -1,0 +1,35 @@
+{
+  id: ObjectId,
+  entity_type: 'product' | 'supplier' | 'customer' | 'order' | 'category',
+  action: 'CREATE' | 'UPDATE' | 'DELETE',
+  entity_id: Number | String,     
+  snapshot: Object,              
+  performed_by: String,           
+  ip_address: String | null,
+  reason: String | null,          
+  metadata: Object,               
+  timestamp: Date                  
+}
+{
+  _id: ObjectId,
+  transaction_ref: String,         
+  order_date: Date,
+  status: 'pending' | 'completed' | 'cancelled',
+  customer: {                       
+    customer_id: Number | null,     
+    full_name: String,
+    email: String                   
+  },
+  items: [                          
+    {
+      sku: String,                  
+      product_name: String,
+      category: String,
+      quantity: Number,             
+      unit_price: Number,         
+      subtotal: Number              
+    },
+  ],
+  total_amount: Number,             
+  created_at: Date                  
+}
